@@ -1,0 +1,30 @@
+# Dependencies — reinstalled inside the image
+node_modules
+
+# Git history — not needed at runtime
+.git
+.gitignore
+
+# Local environment overrides — never bake secrets into images
+.env
+.env.local
+.env.*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Test and CI files
+*.test.js
+coverage/
+.nyc_output/
+
+# Docker files themselves (no need to COPY them in)
+Dockerfile*
+docker-compose*.yml
+
+# Logs
+logs/
+*.log

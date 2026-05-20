@@ -1,0 +1,19 @@
+{
+  "name": "docker-task-app",
+  "version": "1.0.0",
+  "description": "Intermediate Docker project — Node.js REST API with dashboard",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,298 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #0f1117;
+  color: #e2e8f0;
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ── Navbar ── */
+.navbar {
+  background: #161b27;
+  border-bottom: 1px solid #1e2d40;
+  padding: 0 2rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #f0f6fc;
+}
+.docker-icon { font-size: 22px; }
+.nav-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #8b949e;
+}
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #484f58;
+  display: inline-block;
+  transition: background 0.3s;
+}
+.status-dot.ok  { background: #3fb950; box-shadow: 0 0 6px #3fb95066; }
+.status-dot.err { background: #f85149; }
+
+/* ── Layout ── */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+.section { margin-bottom: 2rem; }
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8b949e;
+  margin-bottom: 0.875rem;
+}
+
+/* ── Info Cards ── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+.info-card {
+  background: #161b27;
+  border: 1px solid #1e2d40;
+  border-radius: 10px;
+  padding: 1rem 1.125rem;
+}
+.info-card .label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #8b949e;
+  margin-bottom: 5px;
+}
+.info-card .value {
+  font-size: 20px;
+  font-weight: 600;
+  color: #f0f6fc;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+.info-card .sub {
+  font-size: 12px;
+  color: #8b949e;
+  margin-top: 2px;
+}
+.skeleton {
+  height: 80px;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ── Panel ── */
+.panel {
+  background: #161b27;
+  border: 1px solid #1e2d40;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid #1e2d40;
+}
+.panel-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+.panel-title code {
+  font-size: 12px;
+  color: #79c0ff;
+  background: #0d1117;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 6px;
+}
+
+/* ── Code block ── */
+.code-block {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #e6edf3;
+  background: #0d1117;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* ── Task form ── */
+.add-form {
+  display: flex;
+  gap: 8px;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #1e2d40;
+}
+.text-input {
+  flex: 1;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 14px;
+  color: #e2e8f0;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.text-input:focus { border-color: #388bfd; }
+.btn-primary {
+  background: #238636;
+  border: 1px solid #2ea043;
+  color: #fff;
+  padding: 7px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.btn-primary:hover { background: #2ea043; }
+.btn-sm {
+  background: transparent;
+  border: 1px solid #30363d;
+  color: #8b949e;
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-sm:hover { border-color: #8b949e; color: #e2e8f0; }
+
+/* ── Task list ── */
+.task-list {
+  list-style: none;
+  padding: 0.5rem 0;
+}
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 1.25rem;
+  border-bottom: 1px solid #1e2d4033;
+  transition: background 0.1s;
+}
+.task-item:last-child { border-bottom: none; }
+.task-item:hover { background: #1c2433; }
+.task-item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #3fb950;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.task-title {
+  flex: 1;
+  font-size: 14px;
+  color: #e2e8f0;
+  transition: color 0.2s;
+}
+.task-title.done {
+  text-decoration: line-through;
+  color: #484f58;
+}
+.task-id {
+  font-size: 11px;
+  color: #484f58;
+  font-family: monospace;
+}
+.btn-del {
+  background: transparent;
+  border: none;
+  color: #484f58;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  line-height: 1;
+  transition: all 0.15s;
+}
+.btn-del:hover { color: #f85149; background: #3d1a1a; }
+.task-empty {
+  padding: 2rem;
+  text-align: center;
+  color: #484f58;
+  font-size: 14px;
+}
+
+/* ── Badge ── */
+.badge {
+  font-size: 12px;
+  background: #1c2d3e;
+  color: #79c0ff;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+/* ── API Table ── */
+.api-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.api-table th {
+  text-align: left;
+  padding: 10px 1.25rem;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #8b949e;
+  border-bottom: 1px solid #1e2d40;
+}
+.api-table td {
+  padding: 10px 1.25rem;
+  border-bottom: 1px solid #1e2d4055;
+  color: #e2e8f0;
+  vertical-align: middle;
+}
+.api-table tr:last-child td { border-bottom: none; }
+.api-table code {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 12px;
+  color: #79c0ff;
+  background: #0d1117;
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+.method {
+  font-size: 11px;
+  font-weight: 700;
+  font-family: monospace;
+  padding: 3px 7px;
+  border-radius: 4px;
+}
+.method.get    { background: #0d2e1c; color: #3fb950; }
+.method.post   { background: #1a2d0d; color: #a5d6a7; }
+.method.patch  { background: #2d1f0d; color: #e6a817; }
+.method.delete { background: #2d0d0d; color: #f85149; }

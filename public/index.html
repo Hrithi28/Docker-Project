@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Docker Task Manager</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="docker-icon">🐳</span>
+      <span>Docker Task Manager</span>
+    </div>
+    <div class="nav-status">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Checking...</span>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- System Info Cards -->
+    <section class="section">
+      <h2 class="section-title">Container Info</h2>
+      <div class="card-grid" id="infoGrid">
+        <div class="info-card skeleton"></div>
+        <div class="info-card skeleton"></div>
+        <div class="info-card skeleton"></div>
+        <div class="info-card skeleton"></div>
+      </div>
+    </section>
+
+    <!-- Health Panel -->
+    <section class="section">
+      <div class="panel">
+        <div class="panel-header">
+          <h3 class="panel-title">Health Check <code>/health</code></h3>
+          <button class="btn-sm" onclick="fetchHealth()">↻ Refresh</button>
+        </div>
+        <pre id="healthOutput" class="code-block">Loading...</pre>
+      </div>
+    </section>
+
+    <!-- Task Manager -->
+    <section class="section">
+      <div class="panel">
+        <div class="panel-header">
+          <h3 class="panel-title">Task API <code>/api/tasks</code></h3>
+          <span class="badge" id="taskCount">0 tasks</span>
+        </div>
+
+        <form class="add-form" id="addForm">
+          <input
+            type="text"
+            id="newTaskInput"
+            class="text-input"
+            placeholder="Add a new task..."
+            maxlength="100"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-primary">Add task</button>
+        </form>
+
+        <ul class="task-list" id="taskList">
+          <li class="task-empty">Loading tasks...</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- API Reference -->
+    <section class="section">
+      <div class="panel">
+        <div class="panel-header">
+          <h3 class="panel-title">API Endpoints</h3>
+        </div>
+        <table class="api-table">
+          <thead>
+            <tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="method get">GET</span></td><td><code>/health</code></td><td>Health check with uptime</td></tr>
+            <tr><td><span class="method get">GET</span></td><td><code>/api/info</code></td><td>Container system info</td></tr>
+            <tr><td><span class="method get">GET</span></td><td><code>/api/tasks</code></td><td>List all tasks</td></tr>
+            <tr><td><span class="method post">POST</span></td><td><code>/api/tasks</code></td><td>Create task <code>{"title":"..."}</code></td></tr>
+            <tr><td><span class="method patch">PATCH</span></td><td><code>/api/tasks/:id</code></td><td>Update task done / title</td></tr>
+            <tr><td><span class="method delete">DELETE</span></td><td><code>/api/tasks/:id</code></td><td>Delete a task</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
