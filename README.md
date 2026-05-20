@@ -214,9 +214,9 @@ docker run -e NODE_ENV=development -e APP_NAME=MyApp -p 8080:3000 task-app:1.0.0
 
 ## Submission Checklist
 
-- [ ] `docker ps` showing container with status **Up** and port `0.0.0.0:8080->3000/tcp`
+- [ ] `docker ps` showing container with status **Up** and port `0.0.0.0:3000->3000/tcp`
 - [ ] Browser screenshot at `http://localhost:8080`
 - [ ] `docker ps --filter name=task_app` showing **healthy** in the STATUS column (after ~30s)
-- [ ] Terminal output of `curl http://localhost:8080/health`
-- [ ] Terminal output of `curl http://localhost:8080/api/tasks`
+- [ ] Terminal output of `curl http://localhost:3000/health`
+- [ ] Terminal output of `curl http://localhost:3000/api/tasks`
 - [ ] `docker images` showing the tagged image
